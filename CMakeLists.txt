@@ -1,16 +1,17 @@
 cmake_minimum_required(VERSION 3.16)
 project(data_processing_application)
 set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(SOURCES
-main.cpp
-#anagram_checker.cpp
+include_directories(
+    include
 )
 
-set(HEADERS
-#includes/utilities.h
+set(SOURCES
+src/io.cpp
+src/data.cpp
+main.cpp
 )
 
 add_executable(data_processing_application
-${SOURCES}
-${HEADERS})
+${SOURCES})
