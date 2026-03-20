@@ -77,4 +77,19 @@ namespace data
         else
             return 'F';
     }
+
+    void addLetterGradeField(json &data, const std::vector<double> &adjustedScores, const double targetMean, const double targetStdDev)
+    {
+        int index = 0;
+        for (auto &entry : data)
+        {
+            if (entry.contains("score"))
+            {
+                char gradeChar = getGrade(adjustedScores[index], targetMean, targetStdDev);
+                entry["letterGrade"] = std::string(1, gradeChar); // have to do this because JSON file displays char in ASCII code, so we need to convert it to string first
+            }
+            index++;
+        }
+    }
+
 }

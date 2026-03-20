@@ -25,7 +25,10 @@ int main()
     std::vector<double> adjustedScores = data::adjustScores(scores, mean, stdDev, targetMean, targetStdDev);
 
     // Add adjusted score field
-    data::addAdjustedScoreField(inputData, adjustedScores);
+    data::addAdjustedScoreField(scoresData, adjustedScores);
+
+    // add letter grade field
+    data::addLetterGradeField(scoresData, adjustedScores, targetMean, targetStdDev);
 
     // Write updated JSON
     std::string outputName = "data/processed_data.json";

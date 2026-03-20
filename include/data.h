@@ -25,4 +25,6 @@ namespace data
                   const double targetMean,
                   const double targetStandardDeviation);
     void addAdjustedScoreField(json &data, std::vector<double> &adjustedScores);
+    void addLetterGradeField(json &data, const std::vector<double> &adjustedScores,
+                             const double targetMean, const double targetStdDev);
 }
