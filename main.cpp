@@ -9,10 +9,10 @@ int main()
     std::string directoryLocation = "../";
     std::string dataPath = directoryLocation + "data/data.json";
     // Read JSON dataset
-    json inputData = io::readJson(dataPath);
+    json scoresData = io::readJson(dataPath);
 
     // Extract scores
-    std::vector<int> scores = data::extractScores(inputData);
+    std::vector<int> scores = data::extractScores(scoresData);
 
     // Compute statistics
     double mean = data::computeMeanScores(scores);
@@ -29,7 +29,7 @@ int main()
 
     // Write updated JSON
     std::string outputName = "data/processed_data.json";
-    io::writeJson(directoryLocation + outputName, inputData);
+    io::writeJson(directoryLocation + outputName, scoresData);
 
     return 0;
 }
