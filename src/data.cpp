@@ -23,6 +23,17 @@ namespace data
         return sum / scores.size();
     }
 
+    double computeStandardDeviation(const std::vector<int> &scores, double mean)
+    {
+        if (scores.size() < 2)
+            return 0;
+        double variance = 0;
+        for (int score : scores)
+            variance += (score - mean) * (score - mean);
+        variance /= (scores.size() - 1);
+        return std::sqrt(variance);
+    }
+
     void addPassedField(json &data, int passingScore)
     {
         for (auto &entry : data)
