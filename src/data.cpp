@@ -22,4 +22,14 @@ namespace data
         double sum = std::accumulate(scores.begin(), scores.end(), 0.0);
         return sum / scores.size();
     }
+
+    void addPassedField(json &data, int passingScore)
+    {
+        for (auto &entry : data)
+        {
+            if (entry.contains("score"))
+                entry["passed"] = entry["score"].get<int>() >= passingScore;
+        }
+    }
+
 }
