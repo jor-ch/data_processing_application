@@ -50,12 +50,14 @@ namespace data
         return adjustedScores;
     }
 
-    void addPassedField(json &data, int passingScore)
+    void addAdjustedScoreField(json &data, std::vector<double> &adjustedScores)
     {
+        int index = 0;
         for (auto &entry : data)
         {
             if (entry.contains("score"))
-                entry["passed"] = entry["score"].get<int>() >= passingScore;
+                entry["adjustedScore"] = adjustedScores[index];
+            index++;
         }
     }
 

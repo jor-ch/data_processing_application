@@ -18,5 +18,5 @@ namespace data
                                      const double rawStandardDeviation,
                                      const double targetMean,
                                      const double targetStandardDeviation);
-    void addPassedField(json &data, int passingScore = 60);
+    void addAdjustedScoreField(json &data, std::vector<double> &adjustedScores);
 }
