@@ -16,8 +16,10 @@ int main()
 
     // Compute statistics
     double mean = data::computeMeanScores(scores);
+    double stdDev = data::computeStandardDeviation(scores, mean);
 
     std::cout << "Mean score: " << mean << std::endl;
+    std::cout << "Standard deviation: " << stdDev << std::endl;
 
     // Add "passed" field
     data::addPassedField(inputData);
