@@ -21,8 +21,11 @@ int main()
     std::cout << "Mean score: " << mean << std::endl;
     std::cout << "Standard deviation: " << stdDev << std::endl;
 
-    // Add "passed" field
-    data::addPassedField(inputData);
+    double targetMean = 75.0, targetStdDev = 10.0;
+    std::vector<double> adjustedScores = data::adjustScores(scores, mean, stdDev, targetMean, targetStdDev);
+
+    // Add adjusted score field
+    data::addAdjustedScoreField(inputData, adjustedScores);
 
     // Write updated JSON
     std::string outputName = "data/processed_data.json";
