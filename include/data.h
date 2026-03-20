@@ -4,3 +4,8 @@
 #include "../include/nlohmann/json.hpp"
 
 using json = nlohmann::json;
+
+namespace data
+{
+    std::vector<int> extractScores(const json &inputData);
+}
