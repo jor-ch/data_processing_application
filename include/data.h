@@ -8,4 +8,5 @@ using json = nlohmann::json;
 namespace data
 {
     std::vector<int> extractScores(const json &inputData);
+    double computeMeanScores(const std::vector<int> &scores);
 }

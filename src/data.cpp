@@ -14,4 +14,12 @@ namespace data
         }
         return scores;
     }
+
+    double computeMeanScores(const std::vector<int> &scores)
+    {
+        if (scores.empty())
+            return 0;
+        double sum = std::accumulate(scores.begin(), scores.end(), 0.0);
+        return sum / scores.size();
+    }
 }
