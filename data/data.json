@@ -1,6 +1,8 @@
 [
-  { "name": "Alice", "score": 87, "grade": "B" },
-  { "name": "Bob", "score": 92, "grade": "A" },
-  { "name": "Charlie", "score": 75, "grade": "C" },
-  { "name": "Diana", "score": 87, "grade": "B" }
+  { "Index_no": "1", "score": 87 },
+  { "Index_no": "2", "score": 92 },
+  { "Index_no": "3", "score": 75 },
+  { "Index_no": "4", "score": 87 },
+  { "Index_no": "5", "score": 65 },
+  { "Index_no": "6", "score": 78 }
 ]
