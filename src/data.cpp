@@ -34,6 +34,22 @@ namespace data
         return std::sqrt(variance);
     }
 
+    std::vector<double> adjustScores(const std::vector<int> &scores,
+                                     const double rawMean,
+                                     const double rawStandardDeviation,
+                                     const double targetMean,
+                                     const double targetStandardDeviation)
+    {
+        std::vector<double> adjustedScores;
+        for (int score : scores)
+        {
+            double scaleFactor = (score - rawMean) / rawStandardDeviation;
+            double adjustedScore = scaleFactor * targetStandardDeviation + targetMean;
+            adjustedScores.push_back(adjustedScore);
+        }
+        return adjustedScores;
+    }
+
     void addPassedField(json &data, int passingScore)
     {
         for (auto &entry : data)
