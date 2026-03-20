@@ -5,3 +5,9 @@
 
 // for convenience
 using json = nlohmann::json;
+
+namespace io
+{
+    json readJson(const std::string &filename);
+    void writeJson(const std::string &filename, const json &j);
+}
