@@ -61,4 +61,20 @@ namespace data
         }
     }
 
+    char getGrade(const double adjustedScore,
+                  const double targetMean,
+                  const double targetStandardDeviation)
+    {
+        double zScore = (adjustedScore - targetMean) / targetStandardDeviation;
+        if (zScore >= 1.0)
+            return 'A';
+        else if (zScore >= 0.0)
+            return 'B';
+        else if (zScore >= -1.0)
+            return 'C';
+        else if (zScore >= -2.0)
+            return 'D';
+        else
+            return 'F';
+    }
 }

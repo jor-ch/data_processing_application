@@ -18,5 +18,11 @@ namespace data
                                      const double rawStandardDeviation,
                                      const double targetMean,
                                      const double targetStandardDeviation);
+
+    // after adjusting score, use the adjusted score with the target mean and standard deviation
+    // to calculate the student's letter grade
+    char getGrade(const double adjustedScore,
+                  const double targetMean,
+                  const double targetStandardDeviation);
     void addAdjustedScoreField(json &data, std::vector<double> &adjustedScores);
 }
