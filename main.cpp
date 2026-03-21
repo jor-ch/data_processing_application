@@ -14,6 +14,12 @@ int main()
     // Extract scores
     std::vector<int> scores = data::extractScores(scoresData);
 
+    // Set target mean and standard deviation for score adjustment
+    double targetMean = 75.0, targetStdDev = 10.0;
+
+    // This section is meant to use C++20 ranges library for learning purposes.
+    data::processAndPrintScores(scoresData, targetMean, targetStdDev);
+
     // Compute statistics
     double mean = data::computeMeanScores(scores);
     double stdDev = data::computeStandardDeviation(scores, mean);
@@ -21,7 +27,6 @@ int main()
     std::cout << "Mean score: " << mean << std::endl;
     std::cout << "Standard deviation: " << stdDev << std::endl;
 
-    double targetMean = 75.0, targetStdDev = 10.0;
     std::vector<double> adjustedScores = data::adjustScores(scores, mean, stdDev, targetMean, targetStdDev);
 
     // Add adjusted score field

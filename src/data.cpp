@@ -1,6 +1,8 @@
 #include "data.h"
+#include <iostream>
 #include <algorithm>
 #include <numeric>
+#include <ranges>
 
 namespace data
 {
@@ -50,6 +52,38 @@ namespace data
         return adjustedScores;
     }
 
+    // this function is primarily for learning how to use C++20 ranges library. What it does is that it processes
+    // the scores the same way as before, and prints the final results on the console. It does lead to
+    // repeated calculations, so this function can be commented off if necessary
+    void processAndPrintScores(const json &inputData, const double targetMean, const double targetStdDev)
+    {
+        auto scores_view = inputData | std::views::transform([](const json &entry)
+                                                             { return entry["score"].get<int>(); }) |
+                           std::views::filter([](int score)
+                                              { return score >= 0 && score <= 100; });
+
+        std::vector<int> scores(scores_view.begin(), scores_view.end());
+
+        double mean = computeMeanScores(scores);
+        double stdDev = computeStandardDeviation(scores, mean);
+
+        auto results = std::views::iota(size_t{0}, scores.size()) | std::views::transform([&](size_t index)
+                                                                                          {
+            double scaleFactor = (scores[index] - mean) / stdDev;
+            double adjustedScore = scaleFactor * targetStdDev + targetMean;
+            char gradeChar = getGrade(adjustedScore, targetMean, targetStdDev);
+            return std::make_tuple(inputData[index]["Index_no"].get<std::string>(), scores[index], adjustedScore, gradeChar); });
+
+        for (const auto &&[id, rawScore, adjustedScore, grade] : results)
+        {
+            std::cout << "ID: " << id
+                      << ", Raw Score: " << rawScore
+                      << ", Adjusted Score: " << adjustedScore
+                      << ", Letter Grade: " << grade
+                      << std::endl;
+        }
+    }
+
     void addAdjustedScoreField(json &data, std::vector<double> &adjustedScores)
     {
         int index = 0;
@@ -91,5 +125,4 @@ namespace data
             index++;
         }
     }
-
 }

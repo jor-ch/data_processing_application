@@ -19,6 +19,8 @@ namespace data
                                      const double targetMean,
                                      const double targetStandardDeviation);
 
+    void processAndPrintScores(const json &inputData, const double targetMean, const double targetStdDev);
+
     // after adjusting score, use the adjusted score with the target mean and standard deviation
     // to calculate the student's letter grade
     char getGrade(const double adjustedScore,
